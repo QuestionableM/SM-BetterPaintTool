@@ -2,11 +2,19 @@
 
 #include "SmSdk/bullet_include.hpp"
 #include "SmSdk/Base/Task.hpp"
+#include "SmSdk/win_include.hpp"
+#include "SmSdk/offsets.hpp"
 
 SMSDK_BEGIN_NAMESPACE
 
 struct PhysicsBase : public Task
 {
+	SDK_PUB inline static PhysicsBase* GetWorldPhysics(std::uint16_t uWorldId)
+	{
+		using t_get_world_physics = PhysicsBase* (*)(std::uint16_t);
+		return reinterpret_cast<t_get_world_physics>(std::uintptr_t(GetModuleHandle(NULL)) + SM_FUNC_GET_WORLD_PHYSICS_OFFSET)(uWorldId);
+	}
+
 	/* 0x0008 */ SDK_PRI char pad_0x8[0x8];
 	/* 0x0010 */ SDK_PUB struct World* m_pWorld;
 	/* 0x0018 */ SDK_PRI char pad_0x18[0x48];
@@ -17,7 +25,9 @@ struct PhysicsBase : public Task
 	/* 0x0080 */ SDK_PUB struct SolverPool* m_pSolverPool;
 	/* 0x0088 */ SDK_PUB struct TickDynamicsWorld* m_pTickDynamicsWorld;
 	/* 0x0090 */ SDK_PUB btGhostPairCallback* m_pGhostPairCallback;
-	/* 0x0098 */ SDK_PRI char pad_0x98[0xD8];
+	/* 0x0098 */ SDK_PRI char pad_0x98[0xB8];
+	/* 0x0150 */ SDK_PUB btCollisionWorld* m_pTickRaycastWorld;
+	/* 0x0158 */ SDK_PRI char pad_0x158[0x18];
 	/* 0x0170 */ SDK_PUB btCollisionWorld* m_pCollisionWorld2;
 	/* 0x0178 */ SDK_PRI char pad_0x178[0x18];
 	/* 0x0190 */ SDK_PUB btCollisionWorld* m_pCollisionWorld;

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "SmSdk/config.hpp"
+#include "SmSdk/win_include.hpp"
+#include "SmSdk/offsets.hpp"
 #include "SmSdk/Harvestable/Harvestable.hpp"
 
 #include <unordered_map>
@@ -18,11 +20,10 @@ class HarvestableManager
 
 	SDK_PUB inline Harvestable* _getHarvestable(const std::uint32_t uHvsIdx)
 	{
-		auto iter = m_mapHarvestables.find(uHvsIdx);
-		if (iter == m_mapHarvestables.end())
-			return nullptr;
+		using t_get_harvestable = std::shared_ptr<Harvestable>* (*)(HarvestableManager*, std::uint32_t, bool);
 
-		return iter->second.get();
+		std::shared_ptr<Harvestable>* pHarvestable = reinterpret_cast<t_get_harvestable>(std::uintptr_t(GetModuleHandle(NULL)) + SM_FUNC_HARVESTABLE_MANAGER_GET_HARVESTABLE_OFFSET)(this, uHvsIdx, false);
+		return pHarvestable ? pHarvestable->get() : nullptr;
 	}
 
 	SDK_PUB inline static Harvestable* GetHarvestable(const std::uint32_t uHvsIdx)

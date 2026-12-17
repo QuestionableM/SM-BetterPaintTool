@@ -68,7 +68,12 @@ class MyPlayer : public InputTarget, public Viewer
 	/* 0x0084 */ SDK_PUB float m_walkDirectionRadians;
 	/* 0x0088 */ SDK_PUB float m_fYawFloat;
 	/* 0x008C */ SDK_PUB float m_fPitchFloat;
-	/* 0x0090 */ SDK_PUB PlayerCamera camera;
+	/* 0x0090 */ SDK_PRI char pad_0x90[0xC];
+	/* 0x009C */ SDK_PUB DirectX::XMFLOAT3 m_cameraPosition;
+	/* 0x00A8 */ SDK_PRI char pad_0xA8[0x10];
+	/* 0x00B8 */ SDK_PUB DirectX::XMFLOAT3 m_cameraDirection;
+	/* 0x00C4 */ SDK_PUB DirectX::XMFLOAT3 m_cameraUp;
+	/* 0x00D0 */ SDK_PRI char pad_0xD0[0x28];
 	/* 0x00F8 */ SDK_PRI std::shared_ptr<struct Effect> m_someEffect;
 	/* 0x0108 */ SDK_PRI char pad_0x108[0x28];
 	/* 0x0130 */ SDK_PUB DirectX::XMMATRIX m_cameraMatrix;
