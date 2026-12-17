@@ -2,6 +2,8 @@
 
 #include "SmSdk/boost_include.hpp"
 #include "SmSdk/config.hpp"
+#include "SmSdk/win_include.hpp"
+#include "SmSdk/offsets.hpp"
 
 #include "SmSdk/Character.hpp"
 
@@ -22,11 +24,11 @@ class CharacterManager
 
 	SDK_PUB inline Character* _getCharacter(const std::uint32_t uCharId)
 	{
-		auto iter = m_mapCharacterState.find(uCharId);
-		if (iter == m_mapCharacterState.end())
-			return nullptr;
+		using t_get_character = void (*)(CharacterManager*, std::shared_ptr<Character>*, std::uint32_t, bool);
 
-		return iter->second.get();
+		std::shared_ptr<Character> pCharacter;
+		reinterpret_cast<t_get_character>(std::uintptr_t(GetModuleHandle(NULL)) + SM_FUNC_CHARACTER_MANAGER_GET_CHARACTER_OFFSET)(this, &pCharacter, uCharId, false);
+		return pCharacter.get();
 	}
 
 	SDK_PUB inline static Character* GetCharacter(const std::uint32_t uCharId)

@@ -9,14 +9,14 @@ SMSDK_BEGIN_NAMESPACE
 
 class HudGui2 : public GuiBase
 {
-	/* 0x0018 */ SDK_PRI char pad_0x18[0x80];
-	/* 0x0098 */ SDK_PUB std::vector<std::vector<std::string>> m_vecInteractionTexts;
-	/* 0x00B0 */ SDK_PRI char pad_0xB0[0x24];
-	/* 0x00D4 */ SDK_PUB float m_fAlertTextTimer;
-	/* 0x00D8 */ SDK_PUB std::string m_alertText;
-	/* 0x00F8 */ SDK_PRI char pad_0xF8[0x30];
-}; // Size: 0x128
+	/* 0x0070 */ SDK_PRI char pad_0x70[0xF0];
+	/* 0x0160 */ SDK_PUB std::vector<std::vector<std::string>> m_vecInteractionTexts;
+	/* 0x0178 */ SDK_PRI char pad_0x178[0x24];
+	/* 0x019C */ SDK_PUB float m_fAlertTextTimer;
+	/* 0x01A0 */ SDK_PUB std::string m_alertText;
+	/* 0x01C0 */ SDK_PRI char pad_0x1C0[0x30];
+}; // Size: 0x1F0
 
-static_assert(sizeof(HudGui2) == 0x128, "HudGui2: Incorrect Size");
+static_assert(sizeof(HudGui2) == 0x1F0, "HudGui2: Incorrect Size");
 
 SMSDK_END_NAMESPACE

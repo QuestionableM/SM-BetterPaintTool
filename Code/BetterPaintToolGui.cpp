@@ -572,9 +572,13 @@ void BetterPaintToolGui::updateColorPaletteFromIndex()
 		v_jsonWrapper.setSelected(v_colorSelected);
 		v_jsonWrapper.setColor(v_curColor);
 
-		ColorBoxWrapper v_itemWrapper(m_pItemBox->getWidgetByIndex(a));
-		v_itemWrapper.getBgButton()->setStateSelected(v_colorSelected);
-		v_itemWrapper.setColor(v_curColor);
+		MyGUI::Widget* v_pItemWidget = m_pItemBox->getWidgetByIndex(a);
+		if (v_pItemWidget)
+		{
+			ColorBoxWrapper v_itemWrapper(v_pItemWidget);
+			v_itemWrapper.getBgButton()->setStateSelected(v_colorSelected);
+			v_itemWrapper.setColor(v_curColor);
+		}
 
 		if (v_colorSelected)
 			v_selectOnce = false;
@@ -616,7 +620,9 @@ void BetterPaintToolGui::applyEditedColor()
 	const SM::Color v_newColor = this->getColorFromSliders();
 	ColorPresetStorage::GetCurrentPreset().colors[v_idx] = v_newColor.data;
 
-	ColorBoxWrapper(m_pItemBox->getWidgetByIndex(v_idx)).setColor(v_newColor);
+	MyGUI::Widget* v_pItemWidget = m_pItemBox->getWidgetByIndex(v_idx);
+	if (v_pItemWidget)
+		ColorBoxWrapper(v_pItemWidget).setColor(v_newColor);
 
 	ColorBoxJsonWrapper v_jsonWrapper(*m_pItemBox->getItemDataAt<Json::Value>(v_idx));
 	v_jsonWrapper.setColor(v_newColor);
@@ -795,20 +801,18 @@ void BetterPaintToolGui::initializeHooked()
 
 void BetterPaintToolGui::initializeColorGrid(BetterPaintTool* pPaintTool)
 {
-	// Clear deferred callbacks so we won't let the game do what it wants (set the grid to its own colors)
-	pPaintTool->m_pGuiInterface->m_vecDeferredCallbacks.clear();
-
 	/*
-		Vanilla Paint Tool makes 42 deferred requests:
+		Vanilla Paint Tool makes deferred requests:
 			GuiInterface::setGridSize(40) -> once
-			GuiInterface::setGridItem(x, data) -> 40 times
-			GuiInterface::open() -> once
+			GuiInterface::setGridItem(x, data) -> once per color
+			GuiInterface::open() -> once, last
 
 		We only need the GuiInterface::open to run, so the custom initialization code gets executed
-		So we gotta nuke 41 requests from the deque
+		So we gotta nuke every request before it
 	*/
-	for (std::size_t a = 0; a < 41; a++)
-		pPaintTool->m_pGuiInterface->m_deferredCallbackDeque.pop_front();
+	auto& v_deferredCallbacks = pPaintTool->m_pGuiInterface->m_deferredCallbackDeque;
+	while (v_deferredCallbacks.size() > 1)
+		v_deferredCallbacks.pop_front();
 
 	for (std::size_t a = 0; a < 40; a++)
 		m_pItemBox->addItem(Json::Value());

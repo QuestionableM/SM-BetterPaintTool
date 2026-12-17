@@ -271,6 +271,10 @@ namespace MyGUI
 		*/
 		EventHandle_WidgetVoid eventChangeCoord;
 
+#ifdef SM_STATIC_MYGUI
+		EventHandle_WidgetVoid eventSmUnknown;
+#endif
+
 		/*internal:*/
 		// метод для запроса номера айтема и контейнера
 		virtual size_t _getItemIndex(Widget* _item);
@@ -396,6 +400,9 @@ namespace MyGUI
 		// доступен ли на виджет
 		bool mEnabled;
 		bool mInheritsEnabled;
+#ifdef SM_STATIC_MYGUI
+		bool mVisible;
+#endif
 		// для иерархического скрытия
 		bool mInheritsVisible;
 		// прозрачность и флаг наследования альфы нашего оверлея
@@ -414,7 +421,9 @@ namespace MyGUI
 		Widget* mContainer;
 
 		Align mAlign;
+#ifndef SM_STATIC_MYGUI
 		bool mVisible;
+#endif
 		int mDepth;
 	};
 

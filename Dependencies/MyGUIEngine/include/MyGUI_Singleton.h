@@ -9,8 +9,15 @@
 
 #include "MyGUI_Diagnostic.h"
 
+#ifdef SM_STATIC_MYGUI
+#include <typeinfo>
+#endif
+
 namespace MyGUI
 {
+#ifdef SM_STATIC_MYGUI
+	void* GetGameSingleton(const std::type_info& _type);
+#endif
 
 #if MYGUI_COMPILER == MYGUI_COMPILER_MSVC
 	template <class T>
@@ -44,7 +51,11 @@ namespace MyGUI
 
 		static T* getInstancePtr()
 		{
+#ifdef SM_STATIC_MYGUI
+			return static_cast<T*>(GetGameSingleton(typeid(T)));
+#else
 			return msInstance;
+#endif
 		}
 
 		static const char* getClassTypeName()

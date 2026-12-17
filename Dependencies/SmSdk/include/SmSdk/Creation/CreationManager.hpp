@@ -35,6 +35,7 @@ class CreationManager
 	SDK_PUB JointState* _getJointState(const std::uint32_t uId);
 
 	SDK_PUB static BodyState* GetBodyState(const std::uint32_t uId);
+	SDK_PUB static RigidBody* GetBody(const std::uint32_t uId);
 	SDK_PUB static JointState* GetJointState(const std::uint32_t uId);
 
 	/* 0x0008 */ SDK_PUB std::unordered_map<std::uint32_t, BodyState> m_mapBodyStates;

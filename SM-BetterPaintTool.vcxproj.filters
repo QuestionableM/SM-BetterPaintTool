@@ -21,6 +21,21 @@
     <ClCompile Include="Code\Utils\Console.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Code\MyGuiExe\LayoutCheck.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Code\MyGuiExe\MyGuiExe.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Code\MyGuiExe\MyGUI_Any.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Code\MyGuiExe\MyGUI_Exception.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Code\MyGuiExe\MyGUI_UString.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Code\BetterPaintToolGui.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

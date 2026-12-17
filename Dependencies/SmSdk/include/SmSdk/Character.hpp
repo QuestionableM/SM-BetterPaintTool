@@ -177,8 +177,9 @@ class Character : public NetObj
 	/* 0x0C90 */ SDK_PUB std::string m_scriptClass;
 	/* 0x0CB0 */ SDK_PUB std::int32_t m_iScriptRef;
 	/* 0x0CB4 */ SDK_PUB std::int32_t m_iPublicDataScriptRef;
-	/* 0x0CB8 */ SDK_PRI char pad_0xCB8[0x88];
-	/* 0x0D40 */ SDK_PUB DirectX::XMFLOAT4 m_color;
+	/* 0x0CB8 */ SDK_PRI char pad_0xCB8[0x78];
+	/* 0x0D30 */ SDK_PUB DirectX::XMFLOAT4 m_color;
+	/* 0x0D40 */ SDK_PRI char pad_0xD40[0x10];
 	/* 0x0D50 */ SDK_PUB DirectX::XMFLOAT3 m_tumblingExtent;
 	/* 0x0D5C */ SDK_PUB DirectX::XMFLOAT3 m_tumblingWorldPosition;
 	/* 0x0D68 */ SDK_PUB DirectX::XMFLOAT4 m_tumblingWorldRotation;
@@ -231,7 +232,7 @@ static_assert(offsetof(Character, Character::m_scriptPath) == 0xC70, "Character:
 static_assert(offsetof(Character, Character::m_scriptClass) == 0xC90, "Character::m_scriptClass: Incorrect offset");
 static_assert(offsetof(Character, Character::m_iScriptRef) == 0xCB0, "Character::m_iScriptRef: Incorrect offset");
 static_assert(offsetof(Character, Character::m_iPublicDataScriptRef) == 0xCB4, "Character::m_iPublicDataScriptRef: Incorrect offset");
-static_assert(offsetof(Character, Character::m_color) == 0xD40, "Character::m_color: Incorrect offset");
+static_assert(offsetof(Character, Character::m_color) == 0xD30, "Character::m_color: Incorrect offset");
 static_assert(offsetof(Character, Character::m_tumblingExtent) == 0xD50, "Character::m_tumblingExtent: Incorrect offset");
 static_assert(offsetof(Character, Character::m_tumblingWorldPosition) == 0xD5C, "Character::m_tumblingWorldPosition: Incorrect offset");
 static_assert(offsetof(Character, Character::m_tumblingWorldRotation) == 0xD68, "Character::m_tumblingWorldRotation: Incorrect offset");

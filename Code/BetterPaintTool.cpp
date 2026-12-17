@@ -168,16 +168,20 @@ void BetterPaintTool::h_update(BetterPaintTool* self, float dt)
 
 	if (!self->isErasingOrPainting() && SM::InputManager::IsMouseButtonPressed(SM::EMouseButton_Middle))
 	{
-		SM::Physics* v_pPhysics = SM::Physics::GetInstance();
+		SM::Character* v_pCharacter = v_pPlayer->getCharacter();
+		if (!v_pCharacter) return;
+
+		//Every world has its own physics since 1.1.0
+		SM::PhysicsBase* v_pPhysics = SM::PhysicsBase::GetWorldPhysics(v_pCharacter->m_iWorldId);
 		if (!v_pPhysics) return;
 
-		btCollisionWorld* v_pCollWorld = v_pPhysics->m_pPhysicsBase->m_pCollisionWorld2;
+		btCollisionWorld* v_pCollWorld = v_pPhysics->m_pTickRaycastWorld;
 		if (!v_pCollWorld) return;
 
-		const btVector3 v_ray_start(v_pPlayer->camera.position.x,
-			v_pPlayer->camera.position.y, v_pPlayer->camera.position.z);
-		const btVector3 v_direction(v_pPlayer->camera.direction.x,
-			v_pPlayer->camera.direction.y, v_pPlayer->camera.direction.z);
+		const btVector3 v_ray_start(v_pPlayer->m_cameraPosition.x,
+			v_pPlayer->m_cameraPosition.y, v_pPlayer->m_cameraPosition.z);
+		const btVector3 v_direction(v_pPlayer->m_cameraDirection.x,
+			v_pPlayer->m_cameraDirection.y, v_pPlayer->m_cameraDirection.z);
 		const btVector3 v_ray_end = v_ray_start + v_direction * 7.0f;
 
 		ColorIndexRayResult v_callback;
@@ -187,7 +191,7 @@ void BetterPaintTool::h_update(BetterPaintTool* self, float dt)
 			| SM::PhysicsFilterMask_Harvestable
 			| SM::PhysicsFilterMask_Joints;
 
-		v_callback.m_charToIgnore = v_pPlayer->getCharacter();
+		v_callback.m_charToIgnore = v_pCharacter;
 		v_callback.m_collisionFilterGroup = -1;
 		v_callback.m_flags = 0;
 
@@ -243,7 +247,8 @@ void BetterPaintTool::updateSelectionData(SM::PaintToolSelectionData& sel_data)
 		if (v_limiter_idx > 0 && v_limiter_idx <= 3)
 		{
 			const std::uint32_t v_actual_idx = v_limiter_idx - 1;
-			const std::int32_t v_limiter_size = SM::StaticValues::sm_paintToolPaintLimiter;
+			//TODO: Use SM::StaticValues::sm_paintToolPaintLimiter again once the limiters are found for 1.1.0.917
+			const std::int32_t v_limiter_size = 15;
 
 			std::int32_t* v_max_arr = reinterpret_cast<std::int32_t*>(&sel_data.m_selectionBoxMax);
 			std::int32_t* v_min_arr = reinterpret_cast<std::int32_t*>(&sel_data.m_selectionBoxMin);
@@ -346,10 +351,7 @@ bool BetterPaintTool::getColorFromShape(int obj_idx, int tri_idx, SM::Color& out
 {
 	if (tri_idx == -1) return false;
 
-	SM::BodyState* v_pBodyState = SM::CreationManager::GetBodyState(obj_idx);
-	if (!v_pBodyState) return false;
-
-	SM::RigidBody* v_pRigidBody = v_pBodyState->m_pBody.get();
+	SM::RigidBody* v_pRigidBody = SM::CreationManager::GetBody(obj_idx);
 	if (!v_pRigidBody) return false;
 
 	SM::ChildShape* v_pChild = v_pRigidBody->getChildShape(tri_idx);
@@ -362,7 +364,7 @@ bool BetterPaintTool::getColorFromShape(int obj_idx, int tri_idx, SM::Color& out
 bool BetterPaintTool::getColorFromJoint(SM::PhysicsProxy* proxy, int tri_idx, SM::Color& out_color)
 {
 	SM::BodyJointPhysicsProxy* v_pJointProxy = reinterpret_cast<SM::BodyJointPhysicsProxy*>(proxy);
-	if (tri_idx < 0 || tri_idx > v_pJointProxy->m_compoundShape.getNumChildShapes())
+	if (tri_idx < 0 || tri_idx >= v_pJointProxy->m_compoundShape.getNumChildShapes())
 		return false;
 
 	btCollisionShape* v_pJointShape = v_pJointProxy->m_compoundShape.getChildShape(tri_idx);
