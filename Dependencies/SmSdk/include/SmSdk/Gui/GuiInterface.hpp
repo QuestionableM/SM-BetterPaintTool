@@ -44,25 +44,26 @@ class GuiInterface
 	/* 0x0018 */ SDK_PRI bool m_bSomeBool;
 	/* 0x0019 */ SDK_PRI char pad_0x19[0x7];
 	/* 0x0020 */ SDK_PUB std::function<void(void)> m_closeCallback;
-	/* 0x0060 */ SDK_PUB std::unordered_map<std::string, std::function<void(void)>> m_mapEmptyFunctionCallbacks;
-	/* 0x00A0 */ SDK_PUB std::unordered_map<std::string, std::function<void(std::int64_t)>> m_mapOneArgFunctionCallbacks;
-	/* 0x00E0 */ SDK_PUB std::unordered_map<std::string, std::function<void(const std::string&)>> m_mapStringToFunction;
-	/* 0x0120 */ SDK_PRI char pad_0x120[0x80];
-	/* 0x01A0 */ SDK_PUB std::unordered_map<std::string, std::unordered_map<std::string, std::function<void(size_t, const Json::Value&)>>> m_mapMapCallbackStorage;
-	/* 0x01E0 */ SDK_PRI char pad_0x1E0[0x80];
-	/* 0x0260 */ SDK_PUB std::deque<std::function<void(void)>> m_deferredCallbackDeque;
-	/* 0x0288 */ SDK_PUB std::vector<GuiDeferredCallback> m_vecDeferredCallbacks;
-}; // Size: 0x2A0
+	/* 0x0060 */ SDK_PUB std::function<void(void)> m_openCallback;
+	/* 0x00A0 */ SDK_PUB std::unordered_map<std::string, std::function<void(void)>> m_mapEmptyFunctionCallbacks;
+	/* 0x00E0 */ SDK_PUB std::unordered_map<std::string, std::function<void(std::int64_t)>> m_mapOneArgFunctionCallbacks;
+	/* 0x0120 */ SDK_PUB std::unordered_map<std::string, std::function<void(const std::string&)>> m_mapStringToFunction;
+	/* 0x0160 */ SDK_PRI char pad_0x160[0x80];
+	/* 0x01E0 */ SDK_PUB std::unordered_map<std::string, std::unordered_map<std::string, std::function<void(size_t, const Json::Value&)>>> m_mapMapCallbackStorage;
+	/* 0x0220 */ SDK_PRI char pad_0x220[0x140];
+	/* 0x0360 */ SDK_PUB std::deque<std::function<void(void)>> m_deferredCallbackDeque;
+	/* 0x0388 */ SDK_PRI char pad_0x388[0x18];
+}; // Size: 0x3A0
 
 static_assert(offsetof(GuiInterface, GuiInterface::m_pGuiBase) == 0x8, "GuiInterface::m_pGuiBase: Incorrect offset");
 static_assert(offsetof(GuiInterface, GuiInterface::m_closeCallback) == 0x20, "GuiInterface::m_closeCallback: Incorrect offset");
-static_assert(offsetof(GuiInterface, GuiInterface::m_mapEmptyFunctionCallbacks) == 0x60, "GuiInterface::m_mapEmptyFunctionCallbacks: Incorrect offset");
-static_assert(offsetof(GuiInterface, GuiInterface::m_mapOneArgFunctionCallbacks) == 0xA0, "GuiInterface::m_mapOneArgFunctionCallbacks: Incorrect offset");
-static_assert(offsetof(GuiInterface, GuiInterface::m_mapStringToFunction) == 0xE0, "GuiInterface::m_mapStringToFunction: Incorrect offset");
-static_assert(offsetof(GuiInterface, GuiInterface::m_mapMapCallbackStorage) == 0x1A0, "GuiInterface::m_mapMapCallbackStorage: Incorrect offset");
-static_assert(offsetof(GuiInterface, GuiInterface::m_deferredCallbackDeque) == 0x260, "GuiInterface::m_deferredCallbackDeque: Incorrect offset");
-static_assert(offsetof(GuiInterface, GuiInterface::m_vecDeferredCallbacks) == 0x288, "GuiInterface::m_vecDeferredCallbacks: Incorrect offset");
+static_assert(offsetof(GuiInterface, GuiInterface::m_openCallback) == 0x60, "GuiInterface::m_openCallback: Incorrect offset");
+static_assert(offsetof(GuiInterface, GuiInterface::m_mapEmptyFunctionCallbacks) == 0xA0, "GuiInterface::m_mapEmptyFunctionCallbacks: Incorrect offset");
+static_assert(offsetof(GuiInterface, GuiInterface::m_mapOneArgFunctionCallbacks) == 0xE0, "GuiInterface::m_mapOneArgFunctionCallbacks: Incorrect offset");
+static_assert(offsetof(GuiInterface, GuiInterface::m_mapStringToFunction) == 0x120, "GuiInterface::m_mapStringToFunction: Incorrect offset");
+static_assert(offsetof(GuiInterface, GuiInterface::m_mapMapCallbackStorage) == 0x1E0, "GuiInterface::m_mapMapCallbackStorage: Incorrect offset");
+static_assert(offsetof(GuiInterface, GuiInterface::m_deferredCallbackDeque) == 0x360, "GuiInterface::m_deferredCallbackDeque: Incorrect offset");
 
-static_assert(sizeof(GuiInterface) == 0x2A0, "GuiInterface: Incorrect Size");
+static_assert(sizeof(GuiInterface) == 0x3A0, "GuiInterface: Incorrect Size");
 
 SMSDK_END_NAMESPACE

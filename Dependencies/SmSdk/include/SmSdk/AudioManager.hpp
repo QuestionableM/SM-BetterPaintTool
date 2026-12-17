@@ -2,6 +2,8 @@
 
 #include "SmSdk/fmod_include.hpp"
 #include "SmSdk/Base/Task.hpp"
+#include "SmSdk/win_include.hpp"
+#include "SmSdk/offsets.hpp"
 
 #include <memory>
 #include <string>
@@ -46,7 +48,8 @@ class AudioManager : public Task
 		if (!pAudioMgr)
 			return;
 
-		pAudioMgr->_playSound(soundName, uWorldId);
+		using t_play_sound = void (*)(AudioManager*, const std::string*, uint16_t);
+		reinterpret_cast<t_play_sound>(std::uintptr_t(GetModuleHandle(NULL)) + SM_FUNC_AUDIO_MANAGER_PLAY_SOUND_OFFSET)(pAudioMgr, &soundName, uWorldId);
 	}
 
 	/* 0x0008 */ SDK_PUB std::shared_ptr<struct AudioEventManager> pAudioEventManager;

@@ -38,21 +38,25 @@ struct ToolAnimationList
 	/* 0x0040 */ SDK_PUB std::string m_toolRunFwd;
 	/* 0x0060 */ SDK_PUB std::string m_toolRunBwd;
 	/* 0x0080 */ SDK_PUB std::string m_toolSprint;
-	/* 0x00A0 */ SDK_PUB std::string m_toolJump;
-	/* 0x00C0 */ SDK_PUB std::string m_toolJumpUp;
-	/* 0x00E0 */ SDK_PUB std::string m_toolJumpDown;
-	/* 0x0100 */ SDK_PUB std::string m_toolJumpLand;
-	/* 0x0120 */ SDK_PUB std::string m_toolJumpLandFwd;
-	/* 0x0140 */ SDK_PUB std::string m_toolJumpLandBwd;
-	/* 0x0160 */ SDK_PUB std::string m_toolCrouchIdle;
-	/* 0x0180 */ SDK_PUB std::string m_toolCrouchFwd;
-	/* 0x01A0 */ SDK_PUB std::string m_toolCrouchBwd;
-	/* 0x01C0 */ SDK_PRI std::string m_someString1;
-	/* 0x01E0 */ SDK_PRI std::string m_someString2;
-	/* 0x0200 */ SDK_PRI std::string m_someString3;
-}; // Size: 0x220
+	/* 0x00A0 */ SDK_PUB std::string m_toolSprintLeft;
+	/* 0x00C0 */ SDK_PUB std::string m_toolSprintRight;
+	/* 0x00E0 */ SDK_PUB std::string m_toolJump;
+	/* 0x0100 */ SDK_PUB std::string m_toolJumpUp;
+	/* 0x0120 */ SDK_PUB std::string m_toolJumpDown;
+	/* 0x0140 */ SDK_PUB std::string m_toolJumpLand;
+	/* 0x0160 */ SDK_PUB std::string m_toolJumpLandFwd;
+	/* 0x0180 */ SDK_PUB std::string m_toolJumpLandBwd;
+	/* 0x01A0 */ SDK_PUB std::string m_toolJumpLandLeft;
+	/* 0x01C0 */ SDK_PUB std::string m_toolJumpLandRight;
+	/* 0x01E0 */ SDK_PUB std::string m_toolCrouchIdle;
+	/* 0x0200 */ SDK_PUB std::string m_toolCrouchFwd;
+	/* 0x0220 */ SDK_PUB std::string m_toolCrouchBwd;
+	/* 0x0240 */ SDK_PRI std::string m_someString1;
+	/* 0x0260 */ SDK_PRI std::string m_someString2;
+	/* 0x0280 */ SDK_PRI std::string m_someString3;
+}; // Size: 0x2A0
 
-static_assert(sizeof(ToolAnimationList) == 0x220, "ToolAnimationList: Incorrect Size");
+static_assert(sizeof(ToolAnimationList) == 0x2A0, "ToolAnimationList: Incorrect Size");
 
 struct ToolAnimationData
 {
@@ -115,11 +119,11 @@ struct ToolAnimationData
 	/* 0x0008 */ SDK_PUB std::unordered_map<std::string, ToolAnimationEntry> m_mapAnimationData;
 	/* 0x0048 */ SDK_PUB std::string m_currentAnim;
 	/* 0x0068 */ SDK_PUB ToolAnimationList m_toolAnimList;
-	/* 0x0288 */ SDK_PUB float m_fAnimBegin;
-	/* 0x028C */ SDK_PRI char pad_0x28C[0x4];
-}; // Size: 0x290
+	/* 0x0308 */ SDK_PUB float m_fAnimBegin;
+	/* 0x030C */ SDK_PRI char pad_0x30C[0x4];
+}; // Size: 0x310
 
-static_assert(sizeof(ToolAnimationData) == 0x290, "ToolAnimationData: Incorrect Size");
+static_assert(sizeof(ToolAnimationData) == 0x310, "ToolAnimationData: Incorrect Size");
 
 class ClientTool : public IToolImpl
 {
@@ -140,16 +144,17 @@ class ClientTool : public IToolImpl
 	}
 
 	/* 0x0008 */ SDK_PUB ToolAnimationData m_tpAnims;
-	/* 0x0298 */ SDK_PUB ToolAnimationData m_fpAnims;
-	/* 0x0528 */ SDK_PUB std::shared_ptr<Tool> m_pTool;
-	/* 0x0538 */ SDK_PUB bool m_blockSprint;
-	/* 0x0539 */ SDK_PRI char pad_0x539[0x3];
-	/* 0x053C */ SDK_PUB float m_fDispersionFraction;
-	/* 0x0540 */ SDK_PUB float m_fCrosshairAlpha;
-	/* 0x0544 */ SDK_PUB bool m_fInteractionTextSuppressed;
-	/* 0x0545 */ SDK_PRI char pad_0x545[0x3];
-}; // Size: 0x548
+	/* 0x0318 */ SDK_PUB ToolAnimationData m_fpAnims;
+	/* 0x0628 */ SDK_PUB std::shared_ptr<Tool> m_pTool;
+	/* 0x0638 */ SDK_PUB bool m_blockSprint;
+	/* 0x0639 */ SDK_PRI bool m_bEquipped;
+	/* 0x063A */ SDK_PRI char pad_0x63A[0x2];
+	/* 0x063C */ SDK_PUB float m_fDispersionFraction;
+	/* 0x0640 */ SDK_PUB float m_fCrosshairAlpha;
+	/* 0x0644 */ SDK_PUB bool m_fInteractionTextSuppressed;
+	/* 0x0645 */ SDK_PRI char pad_0x645[0x13];
+}; // Size: 0x658
 
-static_assert(sizeof(ClientTool) == 0x548, "ClientTool: Incorrect Size");
+static_assert(sizeof(ClientTool) == 0x658, "ClientTool: Incorrect Size");
 
 SMSDK_END_NAMESPACE

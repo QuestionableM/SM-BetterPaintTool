@@ -30,8 +30,13 @@ class GuiBase
 
 	/* 0x0008 */ SDK_PUB MyGUI::Widget* m_pMainPanel;
 	/* 0x0010 */ SDK_PUB GuiInterface* m_pGuiInterface;
-}; // Size: 0x18
+	/* 0x0018 */ SDK_PRI std::string m_openSound; 
+	/* 0x0038 */ SDK_PRI std::string m_closeSound;
+	/* 0x0058 */ SDK_PRI void* m_pUnknown58;
+	/* 0x0060 */ SDK_PRI void* m_pUnknown60;
+	/* 0x0068 */ SDK_PRI void* m_pUnknown68;
+}; // Size: 0x70
 
-static_assert(sizeof(GuiBase) == 0x18, "GuiBase: Incorrect Size");
+static_assert(sizeof(GuiBase) == 0x70, "GuiBase: Incorrect Size");
 
 SMSDK_END_NAMESPACE

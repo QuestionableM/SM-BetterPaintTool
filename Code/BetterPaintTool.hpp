@@ -42,6 +42,6 @@ public:
 	static bool getColorFromHarvestable(int hvs_idx, SM::Color& out_color);
 	static bool getColorFromCollisionObject(const btCollisionObject* obj, int tri_idx, SM::Color& out_color);
 
-}; // Size: 0x6F0
+}; // Size: 0x800
 
-static_assert(sizeof(BetterPaintTool) == 0x6F0, "PaintTool: Incorrect Size");
+static_assert(sizeof(BetterPaintTool) == 0x800, "PaintTool: Incorrect Size");

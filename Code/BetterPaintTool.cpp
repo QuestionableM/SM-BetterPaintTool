@@ -243,7 +243,8 @@ void BetterPaintTool::updateSelectionData(SM::PaintToolSelectionData& sel_data)
 		if (v_limiter_idx > 0 && v_limiter_idx <= 3)
 		{
 			const std::uint32_t v_actual_idx = v_limiter_idx - 1;
-			const std::int32_t v_limiter_size = SM::StaticValues::sm_paintToolPaintLimiter;
+			//TODO: Use SM::StaticValues::sm_paintToolPaintLimiter again once the limiters are found for 1.1.0.917
+			const std::int32_t v_limiter_size = 15;
 
 			std::int32_t* v_max_arr = reinterpret_cast<std::int32_t*>(&sel_data.m_selectionBoxMax);
 			std::int32_t* v_min_arr = reinterpret_cast<std::int32_t*>(&sel_data.m_selectionBoxMin);
