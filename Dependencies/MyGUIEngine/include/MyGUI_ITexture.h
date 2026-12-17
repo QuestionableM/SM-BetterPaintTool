@@ -34,6 +34,9 @@ namespace MyGUI
 		virtual void createManual(int _width, int _height, TextureUsage _usage, PixelFormat _format) = 0;
 		virtual void loadFromFile(const std::string& _filename) = 0;
 		virtual void saveToFile(const std::string& _filename) = 0;
+#ifdef SM_STATIC_MYGUI
+		virtual void smUnknownFunc() = 0;
+#endif
 
 		virtual void setInvalidateListener(ITextureInvalidateListener* _listener) { }
 
